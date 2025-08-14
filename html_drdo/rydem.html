@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radyne Model</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color:  radial-gradient(circle at top left, #1a2a3a, #000000);
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .box {
+      background-color: #e0e0e0;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      padding: 25px 35px;
+      width: 360px;
+      color: #000;
+      position: relative;
+    }
+
+    .box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .row {
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      display: inline-block;
+      width: 180px;
+    }
+
+    .value {
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .on-status {
+      color: green;
+      font-weight: bold;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3498db;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Radyne DMD-20 Modem</h2>
+    <div class="row">
+      <label>LoopBack Test Radyne Modem:</label>
+      <span class="on-status">ON</span>
+    </div>
+    <div class="button-group">
+      <button>ON</button>
+      <button>OFF</button>
+    </div>
+    <div class="row">
+      <label>Input Power given:</label>
+      <span class="value">-25</span>
+    </div>
+    <div class="row">
+      <label>Frequency Set at:</label>
+      <span class="value">1216</span>
+    </div>
+    <div class="row">
+      <label>Input Level Received:</label>
+      <span class="value">-89</span>
+    </div>
+    <div class="row">
+      <label>En/No Received:</label>
+      <span class="value">0</span>
+    </div>
+  </div>
+  <a href="index.html" class="back-button">← Back to Home</a>
+
+</body>
+</html>

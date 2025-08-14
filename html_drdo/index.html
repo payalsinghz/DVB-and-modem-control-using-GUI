@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DRDO Project Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <img src="logo.png" alt="DRDO Logo" />
+      <h2>DRDO Dehradun</h2>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Projects</a>
+      <a href="#">Team</a>
+      <a href="#">Publications</a>
+      <a href="#">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- Toggle Button -->
+  <button class="toggle-btn" id="toggleBtn">☰ Menu</button>
+  <!-- Chatbot Search -->
+<input type="text" class="chatbox-input" placeholder="May I help you?" />
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+   <header>
+  <div class="header-top">
+    <h1>Welcome To My WebPage</h1>
+
+  </div>
+  <p>Explore our advanced communication modules and simulation systems</p>
+</header>
+
+
+
+
+
+    <section class="cards-container">
+      <div class="card">
+        <h3>Modulator</h3>
+        <p>Encodes baseband data into modulated signals for secure transmission.</p>
+        <button onclick="openDetail('modulator.html')">View Details</button>
+      </div>
+      <div class="card">
+        <h3>Demodulator</h3>
+        <p>Extracts original signal from modulated carrier at the receiving end.</p>
+        <button onclick="openDetail('demodulator.html')">View Details</button>
+      </div>
+      <div class="card">
+        <h3>Radyne Model</h3>
+        <p>Simulates modulation-demodulation pipeline for R&D and prototyping.</p>
+        <button onclick="openDetail('rydem.html')">View Details</button>
+      </div>
+    </section>
+
+   
+  </main>
+<button onclick="logout()" class="logout-btn">Logout</button>
+
+<!-- Chatbot Toggle Button -->
+<button onclick="toggleChatbot()" style="position: fixed; bottom: 80px; right: 30px; z-index: 9999;">
+  💬 Chatbot
+</button>
+
+<!-- Chatbot Iframe Container -->
+<div id="chatbot-container" style="display: none; position: fixed; bottom: 130px; right: 30px; width: 350px; height: 500px; border: 1px solid #ccc; box-shadow: 0 0 10px rgba(0,0,0,0.3); z-index: 9998;">
+  <iframe
+    src="/dashboard/chatbot/index.html"
+    width="100%"
+    height="100%"
+    style="border: none;"
+  ></iframe>
+</div>
+
+<!-- Add this inside <body> tag in index.html or dashboard.html -->
+<div class="control-panel">
+  <h2>Device Control Panel</h2>
+
+  <div class="device">
+    <h4>MODULATOR</h4>
+    <button onclick="sendControl('modulator', 'on')">Turn ON</button>
+    <button onclick="sendControl('modulator', 'off')">Turn OFF</button>
+  </div>
+
+  <div class="device">
+    <h4>DEMODULATOR</h4>
+    <button onclick="sendControl('demodulator', 'on')">Turn ON</button>
+    <button onclick="sendControl('demodulator', 'off')">Turn OFF</button>
+  </div>
+
+  <div class="device">
+    <h4>RADYNE</h4>
+    <button onclick="sendControl('radyne', 'on')">Turn ON</button>
+    <button onclick="sendControl('radyne', 'off')">Turn OFF</button>
+  </div>
+</div>
+
+<footer>
+      &copy; 2025 Defence Research and Development Organisation – Dehradun
+    </footer>
+
+
+<script>
+  function toggleChatbot() {
+    const bot = document.getElementById('chatbot-container');
+    bot.style.display = (bot.style.display === 'none') ? 'block' : 'none';
+  }
+</script>
+
+
+
+
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('hide');
+    });
+
+    function openDetail(page) {
+      window.open(page, '_blank');
+    }
+    function logout() {
+  localStorage.removeItem('loggedIn');
+  window.location.href = "login.html";
+}
+
+if (localStorage.getItem('loggedIn') !== 'true') {
+  window.location.href = "login.html";
+}
+
+  </script>
+<script src="static/js/script.js"></script>
+
+</body>
+</html>

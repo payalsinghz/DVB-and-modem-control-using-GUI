@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DVB Demodulator</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1a2a3a, #000000);
+      margin: 0;
+      padding: 20px;
+    }
+    .window {
+      background: darkblue;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .window h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    .field {
+      margin: 15px 0;
+    }
+    .field label {
+      display: inline-block;
+      width: 180px;
+    }
+    .field input[type="text"] {
+      width: 120px;
+      padding: 5px;
+    }
+    .highlight {
+      background-color: violet;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+    .monitor {
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0 10px;
+    }
+    .go-button {
+      display: block;
+      margin: auto;
+      padding: 8px 16px;
+      background-color: #aaa;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .highlight-yellow {
+      color: yellow;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <h2>Satellite_DVB_Demodulator</h2>
+
+    <div class="field">
+      <label>Set Rx Freq(MHz):</label>
+      <input type="text" value="950">
+      <span class="highlight">Select 950</span>
+    </div>
+
+    <div class="field">
+      <label>Set Rx Data(Mbps):</label>
+      <input type="text" value="3.999996">
+      <span class="highlight">Select 0.25</span>
+    </div>
+
+    <button class="go-button">GO</button>
+
+    <div class="monitor">===MONITOR===</div>
+
+    <div class="field">
+      <label>Device Temperature (C):</label>
+      <span class="highlight-yellow">35.8</span>
+    </div>
+    <div class="field">
+      <label>Eb/No:</label>
+      <span class="highlight-yellow">0.66</span>
+    </div>
+    <div class="field">
+      <label>Recv Label:</label>
+      <span class="highlight-yellow">-70.00</span>
+    </div>
+    <div class="field">
+      <label>BER:</label>
+      <span class="highlight-yellow">1.0E+00</span>
+    </div>
+  </div>
+  <a href="index.html" class="back-button">← Back to Home</a>
+
+</body>
+</html>
